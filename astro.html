@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidro Líquido Cósmico Extremo</title>
+    <!-- Carrega Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fundo-espaco': '#000010',
+                        'roxo-nevoa': '#600080',
+                        'brilho-galaxia': '#d0aaff',
+                        'brilho-reflexo': '#e0c0ff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'modal-in': 'modalIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards',
+                        'modal-out': 'modalOut 0.4s cubic-bezier(0.19, 1, 0.22, 1) forwards',
+                    },
+                    keyframes: {
+                        modalIn: {
+                            '0%': { opacity: 0, transform: 'scale(0.95) translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'scale(1) translateY(0)' },
+                        },
+                        modalOut: {
+                            '0%': { opacity: 1, transform: 'scale(1) translateY(0)' },
+                            '100%': { opacity: 0, transform: 'scale(0.95) translateY(30px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scroll padding para compensar o menu fixo */
+        html {
+            scroll-padding-top: 100px;
+        }
+
+        /* Estilização base */
+        body {
+            background-color: #000010; 
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%23d0aaff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/></svg>') 16 16, auto;
+        }
+
+        /* 1. Efeito de Vidro Líquido Extremo */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 20px 50px 0 rgba(0, 0, 0, 0.7),
+                0 0 80px rgba(150, 100, 255, 0.1) inset;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d; 
+            position: relative;
+        }
+
+        .glass-effect::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--mouse-x-local, 50%) var(--mouse-y-local, 50%), 
+                                        rgba(255, 255, 255, 0.15) 0%, 
+                                        rgba(255, 255, 255, 0.01) 30%, 
+                                        transparent 60%);
+            opacity: 1;
+            z-index: 2;
+            mix-blend-mode: overlay; /* Melhor mistura de reflexo */
+        }
+
+        /* 2. Efeito de Refração / Distorção Dinâmica */
+        .glass-card {
+            transform: perspective(1200px) 
+                        rotateX(calc((var(--mouse-y, 0) * -1) * 2deg)) 
+                        rotateY(calc(var(--mouse-x, 0) * 2deg))
+                        scale(1);
+            transition: transform 0.1s linear, box-shadow 0.3s ease-out;
+            will-change: transform, box-shadow;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 0 60px rgba(208, 170, 255, 0.6);
+            z-index: 10;
+        }
+
+        /* 3. Fundo Nebulosa e Campo Estelar */
+        .background-nebulosa {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x-bg, 50%) var(--mouse-y-bg, 50%), 
+                                        #4a0060 0%, #050015 60%);
+            opacity: 0.8;
+            z-index: -2;
+            transition: background-position 0.1s linear;
+        }
+        
+        .star-field {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 15%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 75% 85%, #fff, transparent),
+                radial-gradient(2px 2px at 40% 50%, #e0c0ff, transparent),
+                radial-gradient(1px 1px at 90% 10%, #d0aaff, transparent),
+                radial-gradient(1px 1px at 20% 90%, #d0aaff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.7;
+            animation: parallaxStars 150s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes parallaxStars {
+            0% { background-position: 0 0; }
+            100% { background-position: -100px -100px; }
+        }
+
+        /* --- CORREÇÃO DO ACORDEÃO --- */
+        .accordion-wrapper {
+            overflow: hidden;
+            border-radius: 2.5rem;
+            transition: background 0.3s ease;
+        }
+        
+        /* Header do Acordeão */
+        .accordion-header {
+            width: 100%;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #d0aaff;
+            background: transparent; /* Remove background individual para fluidez */
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            color: white;
+        }
+
+        /* Conteúdo do Acordeão - Altura controlada via JS para perfeição */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease, padding 0.4s ease;
+            opacity: 0;
+        }
+        
+        .accordion-content.active {
+            opacity: 1;
+            /* Padding só é aplicado quando ativo para evitar "pulo" na animação */
+            padding-bottom: 2rem; 
+        }
+
+        .arrow-icon {
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            font-size: 1.5rem;
+        }
+
+        /* --- MODAL --- */
+        #modal-overlay {
+            backdrop-filter: blur(15px); /* Blur mais forte no fundo do modal */
+            background: rgba(0, 0, 10, 0.8);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 50;
+        }
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+    </style>
+</head>
+<body class="font-sans min-h-screen selection:bg-brilho-galaxia selection:text-black">
+
+    <!-- Fundo -->
+    <div id="nebulosa" class="background-nebulosa"></div>
+    <div class="star-field"></div>
+
+    <!-- Navegação -->
+    <header id="navbar" class="fixed top-6 w-full px-4 sm:px-6 lg:px-8 z-50">
+        <nav class="max-w-5xl mx-auto flex justify-between items-center glass-effect rounded-full p-3 shadow-2xl backdrop-blur-xl">
+            
+            <div class="flex items-center gap-2 md:gap-4 ml-4">
+                <!-- NOVO Botão Voltar (Visível em telas maiores que mobile) -->
+                <button onclick="goBack()" class="hidden sm:flex items-center gap-1 md:gap-2 text-white/80 text-sm font-medium hover:text-white transition duration-300 rounded-full px-2 py-1 md:px-4 md:py-2 hover:bg-white/10 border border-transparent hover:border-white/20 group select-none">
+                    <!-- Ícone de Seta para Trás -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span class="hidden lg:inline">Voltar</span>
+                </button>
+
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-brilho-galaxia drop-shadow-lg select-none flex items-center gap-2">
+                    <!-- Ícone SVG inline para logo -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-brilho-galaxia">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                    </svg>
+                    <span class="text-white">Astro</span><span class="text-brilho-galaxia">Lab</span>
+                </h1>
+            </div>
+            
+            <div class="space-x-2 hidden sm:flex">
+                <a href="#exploracao" class="text-white/80 text-sm font-medium hover:text-white transition duration-300 rounded-full px-5 py-2 hover:bg-white/10 border border-transparent hover:border-white/20">Exploração</a>
+                <a href="#exoplanetas-secao" class="text-white/80 text-sm font-medium hover:text-white transition duration-300 rounded-full px-5 py-2 hover:bg-white/10 border border-transparent hover:border-white/20">Exoplanetas</a>
+                <a href="#cosmologia" class="text-white/80 text-sm font-medium hover:text-white transition duration-300 rounded-full px-5 py-2 hover:bg-white/10 border border-transparent hover:border-white/20">Cosmologia</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal System -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="modal-content" class="glass-effect glass-card rounded-[3rem] p-8 md:p-12 max-w-3xl w-full relative transform scale-95 opacity-0 shadow-2xl border border-white/20">
+            <button class="modal-close-btn text-white" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h3 id="modal-title" class="text-3xl md:text-5xl font-bold text-brilho-galaxia mb-6 drop-shadow-md"></h3>
+            <div id="modal-body" class="text-lg text-white/90 leading-relaxed space-y-4 font-light"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-32 mt-32">
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden rounded-[4rem] glass-effect glass-card p-12 md:p-20 shadow-2xl text-center">
+            <div class="relative z-10 pointer-events-none"> <!-- pointer-events-none no texto para não atrapalhar o efeito do mouse no card -->
+                <h2 class="text-5xl md:text-8xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-brilho-galaxia to-white drop-shadow-2xl">
+                    Universo Refletido
+                </h2>
+                <p class="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto font-light">
+                    Navegue pela curvatura do espaço-tempo em uma interface que reage à luz e à gravidade do seu cursor.
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção 1: Exploração -->
+        <section id="exploracao" class="grid lg:grid-cols-2 gap-12 md:gap-20 items-center">
+            <div class="glass-effect glass-card rounded-[3rem] p-10 md:p-12 flex flex-col justify-center h-full">
+                <h3 class="text-4xl md:text-5xl font-bold mb-6 text-brilho-galaxia">Horizontes Distantes </h3>
+                <p class="text-white/80 mb-6 text-lg leading-relaxed">
+                    A próxima era da exploração humana não se limitará a pegadas na Lua. Estamos construindo portais para o desconhecido, com telescópios que enxergam o passado e velas solares que navegam na luz.
+                </p>
+                <button onclick="openModal('propulsao')" class="group flex items-center gap-3 text-brilho-galaxia text-lg font-semibold mt-auto pt-4 hover:text-white transition-colors cursor-pointer w-fit">
+                    <span class="border-b border-brilho-galaxia group-hover:border-white transition-colors pb-1">Tecnologias de Propulsão</span>
+                    <span class="transform group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                </button>
+            </div>
+            
+            <div class="rounded-[3rem] overflow-hidden glass-card shadow-2xl h-[500px] relative">
+                <!-- Efeito de overlay na imagem -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none"></div>
+                <img src="https://placehold.co/800x1000/2a0040/e0c0ff?text=Vela+Solar" 
+                    alt="Conceito artístico de Vela Solar" 
+                    class="w-full h-full object-cover pointer-events-none transform hover:scale-105 transition duration-700"
+                >
+            </div>
+        </section>
+
+        <!-- Seção 2: Exoplanetas (ACORDEÃO CORRIGIDO) -->
+        <section id="exoplanetas-secao" class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl md:text-6xl font-black text-white mb-4">Exoplanetas</h3>
+                <p class="text-brilho-galaxia text-xl">A busca por uma nova Terra</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Item 1 -->
+                <div class="glass-effect accordion-wrapper">
+                    <button class="accordion-header" onclick="toggleAccordion(this, 'exo1')">
+                        <span>Zona Habitável Galáctica</span>
+                        <span class="arrow-icon text-brilho-galaxia">▼</span>
+                    </button>
+                    <div id="exo1" class="accordion-content px-8">
+                        <div class="text-lg text-white/80 leading-relaxed pb-8">
+                            <p class="mb-4">
+                                Não basta estar na distância certa da estrela. É preciso estar no lugar certo da Galáxia. O centro é caótico e radioativo; a borda é pobre em elementos químicos. Nós vivemos no subúrbio perfeito.
+                            </p>
+                            <button onclick="openModal('fermi')" class="mt-4 py-2 px-6 rounded-full border border-brilho-galaxia/50 text-brilho-galaxia hover:bg-brilho-galaxia hover:text-black transition-all font-medium text-sm">
+                                O Paradoxo de Fermi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="glass-effect accordion-wrapper">
+                    <button class="accordion-header" onclick="toggleAccordion(this, 'exo2')">
+                        <span>Oceanos Subterrâneos</span>
+                        <span class="arrow-icon text-brilho-galaxia">▼</span>
+                    </button>
+                    <div id="exo2" class="accordion-content px-8">
+                        <div class="text-lg text-white/80 leading-relaxed pb-8">
+                            <p class="mb-4">
+                                As luas geladas de Júpiter e Saturno (Europa e Encélado) escondem oceanos globais sob quilômetros de gelo. Gêiseres ativos lançam água no espaço, permitindo que sondas coletem amostras sem precisar pousar.
+                            </p>
+                            <button onclick="openModal('bio')" class="mt-4 py-2 px-6 rounded-full border border-brilho-galaxia/50 text-brilho-galaxia hover:bg-brilho-galaxia hover:text-black transition-all font-medium text-sm">
+                                Bioassinaturas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                    <!-- Item 3 (Novo) -->
+                    <div class="glass-effect accordion-wrapper">
+                        <button class="accordion-header" onclick="toggleAccordion(this, 'exo3')">
+                            <span>Método de Trânsito</span>
+                            <span class="arrow-icon text-brilho-galaxia">▼</span>
+                        </button>
+                        <div id="exo3" class="accordion-content px-8">
+                            <div class="text-lg text-white/80 leading-relaxed pb-8">
+                                <p class="mb-4">
+                                    Detectamos planetas observando a minúscula queda de brilho quando eles passam na frente de sua estrela. O telescópio Kepler descobriu milhares de mundos usando essa técnica simples, mas poderosa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Cosmologia (GRID INTERATIVO) -->
+        <section id="cosmologia">
+            <h3 class="text-4xl md:text-6xl font-black mb-16 text-center text-white">Cosmologia Quântica</h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards -->
+                <div onclick="openModal('multiverso')" class="glass-effect glass-card rounded-[2.5rem] p-8 cursor-pointer group hover:bg-white/5 transition-colors h-80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-9xl text-white/5 font-black z-0 select-none">01</div>
+                    <h4 class="text-2xl font-bold text-brilho-galaxia z-10 group-hover:translate-x-2 transition-transform">Multiverso</h4>
+                    <p class="text-white/60 text-sm z-10 relative">A inflação eterna e as bolhas de universos paralelos.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brilho-galaxia group-hover:text-black group-hover:border-transparent transition-all z-10">
+                        &nearr;
+                    </div>
+                </div>
+
+                <div onclick="openModal('holografica')" class="glass-effect glass-card rounded-[2.5rem] p-8 cursor-pointer group hover:bg-white/5 transition-colors h-80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-9xl text-white/5 font-black z-0 select-none">02</div>
+                    <h4 class="text-2xl font-bold text-brilho-galaxia z-10 group-hover:translate-x-2 transition-transform">Holografia</h4>
+                    <p class="text-white/60 text-sm z-10 relative">O universo 3D como projeção de uma fronteira 2D.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brilho-galaxia group-hover:text-black group-hover:border-transparent transition-all z-10">
+                        &nearr;
+                    </div>
+                </div>
+
+                <div onclick="openModal('constante')" class="glass-effect glass-card rounded-[2.5rem] p-8 cursor-pointer group hover:bg-white/5 transition-colors h-80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-9xl text-white/5 font-black z-0 select-none">03</div>
+                    <h4 class="text-2xl font-bold text-brilho-galaxia z-10 group-hover:translate-x-2 transition-transform">Energia Escura</h4>
+                    <p class="text-white/60 text-sm z-10 relative">A força invisível que está rasgando o cosmos.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brilho-galaxia group-hover:text-black group-hover:border-transparent transition-all z-10">
+                        &nearr;
+                    </div>
+                </div>
+                
+                <div onclick="openModal('wimps')" class="glass-effect glass-card rounded-[2.5rem] p-8 cursor-pointer group hover:bg-white/5 transition-colors h-80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-9xl text-white/5 font-black z-0 select-none">04</div>
+                    <h4 class="text-2xl font-bold text-brilho-galaxia z-10 group-hover:translate-x-2 transition-transform">Matéria Escura</h4>
+                    <p class="text-white/60 text-sm z-10 relative">O esqueleto gravitacional invisível das galáxias.</p>
+                    <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-brilho-galaxia group-hover:text-black group-hover:border-transparent transition-all z-10">
+                        &nearr;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-32 py-12 text-center glass-effect rounded-t-[4rem] border-t border-white/10 relative z-10">
+        <p class="text-sm text-white/40 font-mono tracking-widest uppercase">
+            AstroLab &copy; 2024 • Explorando o Infinito
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT PURO E OTIMIZADO -->
+    <script>
+        // --- FUNÇÃO VOLTAR (history.back()) ---
+        function goBack() {
+            window.history.back();
+        }
+
+        // --- DADOS DOS MODAIS (Conteúdo Rico) ---
+        const modalData = {
+            'propulsao': {
+                title: "Propulsão do Futuro",
+                body: `<p><strong>Velas de Luz (Light Sails):</strong> Imagine velejar não com vento, mas com luz. O projeto Breakthrough Starshot planeja usar lasers terrestres de gigawatts para impulsionar nanonaves a 20% da velocidade da luz, alcançando Alpha Centauri em apenas 20 anos.</p>
+                       <p class="mt-4"><strong>Motor Iônico:</strong> Usado hoje em sondas como a Dawn. Ele ioniza gás xenônio e o expele eletricamente. O empuxo é fraco (como o peso de uma folha de papel na mão), mas pode funcionar continuamente por anos, atingindo velocidades finais insanas.</p>`
+            },
+            'fermi': {
+                title: "Onde está todo mundo?",
+                body: `<p>O Paradoxo de Fermi é assustador. Há bilhões de estrelas, bilhões de anos. Se uma única civilização se expandisse, ela já estaria aqui. Por que o silêncio?</p>
+                       <ul class="list-none space-y-3 mt-4">
+                           <li class="pl-4 border-l-2 border-brilho-galaxia"><strong>Filtro Sombrio:</strong> Talvez a vida inteligente sempre se autodestrua (nuclear, AI, clima) antes de sair de seu planeta.</li>
+                           <li class="pl-4 border-l-2 border-brilho-galaxia"><strong>Zoológico:</strong> Eles estão nos observando, mas têm uma política de "não perturbe" até estarmos prontos.</li>
+                       </ul>`
+            },
+            'bio': {
+                title: "Caçando Vida",
+                body: `<p>A vida deixa rastros químicos. Oxigênio e Metano juntos na atmosfera são um forte indício, pois reagem e desaparecem se algo (vida) não os repuser.</p>
+                       <p class="mt-4">Em Encélado (lua de Saturno), a sonda Cassini voou através de gêiseres de água salgada e detectou compostos orgânicos complexos. É o lugar mais promissor do sistema solar para encontrar vida microbiana hoje.</p>`
+            },
+            'multiverso': {
+                title: "Bolhas de Realidade",
+                body: "A teoria da Inflação Eterna sugere que o espaço continua expandindo para sempre em alguns lugares, mas para e forma 'bolhas' estáveis em outros. Nosso universo seria apenas uma dessas bolhas em um oceano cósmico infinito de outros universos, cada um com leis da física possivelmente diferentes."
+            },
+            'holografica': {
+                title: "O Universo é um Holograma?",
+                body: "A entropia de um buraco negro é proporcional à sua área de superfície, não ao seu volume. Isso sugere que a informação 3D pode ser armazenada em uma superfície 2D. Se isso vale para buracos negros, pode valer para todo o universo: nossa realidade 3D seria apenas uma projeção de dados quânticos em uma fronteira distante."
+            },
+            'constante': {
+                title: "A Energia do Vácuo",
+                body: "O espaço vazio não é vazio. Ele ferve com partículas virtuais. A Energia Escura parece ser uma propriedade intrínseca do espaço: quanto mais espaço, mais energia, empurrando tudo para longe mais rápido. Se ela ficar forte demais, pode rasgar átomos no 'Big Rip'."
+            },
+            'wimps': {
+                title: "O Fantasma da Gravidade",
+                body: "Vemos galáxias girando tão rápido que deveriam se despedaçar. Algo invisível e pesado as segura. Chamamos de Matéria Escura. Não reflete luz, não interage com nada exceto a gravidade. Pode ser composta de WIMPs (Partículas Massivas de Interação Fraca) ou Axions."
+            }
+        };
+
+        // --- SISTEMA DE ACORDEÃO SEM BUGS (Lógica de ScrollHeight) ---
+        function toggleAccordion(button, contentId) {
+            const content = document.getElementById(contentId);
+            const arrow = button.querySelector('.arrow-icon');
+            const wrapper = button.parentElement;
+
+            // Verifica se já está aberto
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+            // 1. Fecha TODOS os outros primeiro (Reset limpo)
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.style.maxHeight = null; // Reseta altura
+                el.classList.remove('active');
+                el.previousElementSibling.querySelector('.arrow-icon').style.transform = 'rotate(0deg)'; // Reseta seta
+                el.previousElementSibling.style.color = ''; // Reseta cor
+                el.parentElement.style.background = ''; // Reseta fundo
+            });
+
+            // 2. Se não estava aberto, abre o atual
+            if (!isOpen) {
+                content.classList.add('active');
+                // Define altura exata baseada no conteúdo interno + padding extra
+                content.style.maxHeight = content.scrollHeight + 32 + "px"; 
+                arrow.style.transform = 'rotate(180deg)';
+                button.style.color = 'white';
+                wrapper.style.background = 'rgba(255,255,255,0.05)'; // Destaque visual sutil
+            }
+        }
+
+
+        // --- SISTEMA DE MODAL ---
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(key) {
+            const data = modalData[key];
+            if(!data) return;
+
+            modalTitle.innerHTML = data.title;
+            modalBody.innerHTML = data.body;
+
+            modalOverlay.classList.remove('hidden');
+            // Delay mínimo para permitir que o navegador renderize o display:flex antes da opacidade
+            requestAnimationFrame(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalContent.classList.remove('opacity-0', 'scale-95');
+                modalContent.classList.add('animate-modal-in');
+            });
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.add('animate-modal-out'); 
+            modalContent.classList.remove('animate-modal-in');
+            
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+                modalContent.classList.remove('animate-modal-out');
+                modalContent.classList.add('opacity-0', 'scale-95'); 
+            }, 400); // Sincronizado com a duração da animação CSS
+        }
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+
+        // --- EFEITO DE VIDRO E REFRAÇÃO (Performance Otimizada) ---
+        const glassElements = document.querySelectorAll('.glass-card, .glass-effect');
+        const nebulosaBg = document.getElementById('nebulosa');
+        let mouseX = 0, mouseY = 0;
+        let currentX = 0, currentY = 0;
+
+        // Loop de animação suave (Lerp)
+        function animate() {
+            // Interpolação linear para movimento ultra suave (atraso natural)
+            const ease = 0.1; 
+            currentX += (mouseX - currentX) * ease;
+            currentY += (mouseY - currentY) * ease;
+
+            // Cálculos normalizados
+            const normX = (currentX - window.innerWidth / 2) / (window.innerWidth / 2);
+            const normY = (currentY - window.innerHeight / 2) / (window.innerHeight / 2);
+
+            // Aplica aos elementos
+            glassElements.forEach(el => {
+                // Rotação 3D
+                el.style.setProperty('--mouse-x', normX); 
+                el.style.setProperty('--mouse-y', normY);
+
+                // Reflexo Local (precisa da posição do mouse real, não suavizada, para agilidade)
+                const rect = el.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                    const localX = ((mouseX - rect.left) / rect.width) * 100;
+                    const localY = ((mouseY - rect.top) / rect.height) * 100;
+                    el.style.setProperty('--mouse-x-local', localX + '%');
+                    el.style.setProperty('--mouse-y-local', localY + '%');
+                }
+            });
+
+            // Move fundo
+            nebulosaBg.style.setProperty('--mouse-x-bg', (currentX / window.innerWidth * 100) + '%');
+            nebulosaBg.style.setProperty('--mouse-y-bg', (currentY / window.innerHeight * 100) + '%');
+
+            requestAnimationFrame(animate);
+        }
+
+        // Captura evento do mouse
+        window.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        // Suporte Touch
+        window.addEventListener('touchmove', e => {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }, { passive: true });
+
+        // Inicia
+        animate();
+
+    </script>
+</body>
+</html>
